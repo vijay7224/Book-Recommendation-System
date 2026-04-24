@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Recommender</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1> Book Recommendation System</h1>
+            <p class="subtitle">Discover your next favorite book</p>
+        </header>
+
+        <!-- Search Form -->
+        <form method="POST" class="search-box">
+            <div class="search-input-wrapper">
+                <i class="fas fa-search search-icon"></i>
+                <input 
+                    type="text" 
+                    name="book" 
+                    placeholder="Enter a book name (e.g. Harry Potter)" 
+                    required
+                    autocomplete="off"
+                >
+            </div>
+            <button type="submit">
+                <i class="fas fa-arrow-right"></i>
+                Recommend
+            </button>
+        </form>
+
+        <!-- Recommendations Section -->
+        {% if recs and recs|length > 0 %}
+        <section class="recommendations">
+            <h2>Recommended for you</h2>
+            <div class="movies-grid">
+                {% for book in recs %}
+                <div class="card">
+                    <div class="poster-wrapper">
+                        <img src="{{ book.poster }}" 
+                             alt="{{ book.title }} poster"
+                             loading="lazy">
+                    </div>
+                    <div class="card-content">
+                        <h3>{{ book.title }}</h3>
+                        {% if book.year %}
+                            <p class="year">{{ book.year }}</p>
+                        {% endif %}
+                        {% if book.Publisher%}
+                            <p class="rating">
+                                <i class="fas fa-star"></i> {{ book.Publisher}}
+                            </p>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+        {% elif recs is defined %}
+            <div class="no-results">
+                <p>No recommendations found. Try another book name.</p>
+            </div>
+        {% endif %}
+    </div>
+
+</body>
+</html>
